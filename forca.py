@@ -3,13 +3,17 @@ palavra_secreta = "python"
 progresso = list ("______")
 tentativas = 3
 while tentativas >0 :
-    print (progresso)
+    print (("".join)(progresso))
     chute = input ("Digite uma letra:") .lower()
     print (tentativas)
+    if len (chute) !=1 or not chute.isalpha():
+        print ("Digite apenas uma letra")
+        continue
     if chute in palavra_secreta:
         print ("Você acertou uma letra!")
-        for letra in palavra_secreta:
-            print (letra)
+        for i , letra in enumerate (palavra_secreta):
+            if letra == chute:
+                progresso [i] = chute
     else:
         tentativas -=1
         print ("errou")
