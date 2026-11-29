@@ -1,11 +1,11 @@
 print ("Jogo da forca em construcao")
 palavra_secreta = "python"
 progresso = list ("______")
-tentativas = 3
+tentativas = 3 
 while tentativas >0 :
     print (("".join)(progresso))
+    print ("Tentativas restante" , tentativas)
     chute = input ("Digite uma letra:") .lower()
-    print (tentativas)
     if len (chute) !=1 or not chute.isalpha():
         print ("Digite apenas uma letra")
         continue
