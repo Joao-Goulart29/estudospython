@@ -6,6 +6,7 @@ tentativas = 3
 while tentativas >0 :
     print (("".join)(progresso))
     print ("Tentativas restantes" , tentativas)
+    print ("Letras usadas", "," .join (usadas))
     chute = input ("Digite uma letra:").lower()
     if len (chute) !=1 or not chute.isalpha():
         print ("Digite apenas uma letra")
