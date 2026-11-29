@@ -1,6 +1,8 @@
+import random 
 print ("Jogo da forca em construcao")
-palavra_secreta = "python"
-progresso = list ("______")
+palavras = ["python", "café", "leite"]
+palavra_secreta = random.choice(palavras)
+progresso = ["_"]*len(palavra_secreta)
 usadas = []
 tentativas = 3 
 while tentativas >0 :
