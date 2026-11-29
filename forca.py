@@ -1,14 +1,19 @@
 print ("Jogo da forca em construcao")
 palavra_secreta = "python"
 progresso = list ("______")
+usadas = []
 tentativas = 3 
 while tentativas >0 :
     print (("".join)(progresso))
-    print ("Tentativas restante" , tentativas)
-    chute = input ("Digite uma letra:") .lower()
+    print ("Tentativas restantes" , tentativas)
+    chute = input ("Digite uma letra:").lower()
     if len (chute) !=1 or not chute.isalpha():
         print ("Digite apenas uma letra")
         continue
+    if chute in usadas: 
+        print ("você já usou essa letra")
+        continue
+    usadas.append(chute)
     if chute in palavra_secreta:
         print ("Você acertou uma letra!")
         for i , letra in enumerate (palavra_secreta):
@@ -22,4 +27,4 @@ while tentativas >0 :
         tentativas -=1
         print ("errou")
 else:
-    print ("fim de jogo kkkkk")
+    print ("fim de jogo")
