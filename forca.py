@@ -14,6 +14,10 @@ while tentativas >0 :
         for i , letra in enumerate (palavra_secreta):
             if letra == chute:
                 progresso [i] = chute
+        if '_' not in progresso: 
+            print ("Você acertou a palavra secreta")
+            print ("A palavra secreta é:", palavra_secreta)
+            break
     else:
         tentativas -=1
         print ("errou")
