@@ -1,12 +1,17 @@
 import random 
 def sortear_palavra (): 
-    with open ("palavras.txt", "r") as F:
-        conteudo = F.readlines() 
+    try: 
+        with open ("palavras.txt", "r") as F:
+            conteudo = F.readlines() 
         palavras_limpas = [] 
         for palavra in conteudo:
             palavra = palavra.strip()
-            palavras_limpas.append (palavra)
-    return random.choice(palavras_limpas)
+            if palavra.isalpha():
+                palavras_limpas.append (palavra)
+        return random.choice(palavras_limpas)
+    except FileNotFoundError: 
+        print ("Arquivo de palavras não encontrado") 
+        return None 
 def exibir_letras_usadas (usadas):
     print ("Letras usadas:", ", ".join(usadas))
 def receber_chute (usadas):
@@ -41,9 +46,7 @@ def verificar_vitoria (progresso):
     if '_' not in progresso: 
         return True
     return False
-def main (): 
-    print ("Jogo da forca em construcao")
-    palavra_secreta = sortear_palavra() 
+def jogar (palavra_secreta):
     progresso = ["_"]*len(palavra_secreta)
     usadas = []
     tentativas = 3 
@@ -59,5 +62,15 @@ def main ():
     else:
         exibir_estado_jogo (progresso, tentativas, usadas)
         print ("fim de jogo")
+def main (): 
+    print ("Desafio do Jogo da Forca")
+    print ("Boa sorte!")
+    print ("Carregando palavras do jogo...")
+    palavra_secreta = sortear_palavra() 
+    if palavra_secreta is None:
+        print ("Não foi possível iniciar o jogo")
+        print ("Verifique se o nome do arquivo está correto")
+        return
+    jogar (palavra_secreta)
 if __name__ == "__main__":
     main()
