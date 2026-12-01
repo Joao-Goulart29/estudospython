@@ -36,20 +36,23 @@ def verificar_vitoria (progresso):
     if '_' not in progresso: 
         return True
     return False
-print ("Jogo da forca em construcao")
-palavra_secreta = sortear_palavra() 
-progresso = ["_"]*len(palavra_secreta)
-usadas = []
-tentativas = 3 
-while tentativas >0 :
-    exibir_estado_jogo (progresso, tentativas, usadas)
-    chute = receber_chute (usadas)
-    tentativas = processar_chute (chute, usadas, palavra_secreta, progresso, tentativas)
-    if verificar_vitoria (progresso): 
-            exibir_estado_jogo (progresso, tentativas, usadas)
-            print ("Você acertou a palavra secreta")
-            print ("A palavra secreta é:", palavra_secreta)
-            break
-else:
-    exibir_estado_jogo (progresso, tentativas, usadas)
-    print ("fim de jogo")
+def main (): 
+    print ("Jogo da forca em construcao")
+    palavra_secreta = sortear_palavra() 
+    progresso = ["_"]*len(palavra_secreta)
+    usadas = []
+    tentativas = 3 
+    while tentativas >0 :
+        exibir_estado_jogo (progresso, tentativas, usadas)
+        chute = receber_chute (usadas)
+        tentativas = processar_chute (chute, usadas, palavra_secreta, progresso, tentativas)
+        if verificar_vitoria (progresso): 
+                exibir_estado_jogo (progresso, tentativas, usadas)
+                print ("Você acertou a palavra secreta")
+                print ("A palavra secreta é:", palavra_secreta)
+                break
+    else:
+        exibir_estado_jogo (progresso, tentativas, usadas)
+        print ("fim de jogo")
+if __name__ == "__main__":
+    main()
