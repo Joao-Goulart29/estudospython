@@ -6,8 +6,7 @@ def sortear_palavra ():
         for palavra in conteudo:
             palavra = palavra.strip()
             palavras_limpas.append (palavra)
-    palavras = ["banana", "abacaxi", "laranja", "morango", "uva"]
-    return random.choice(palavras)
+    return random.choice(palavras_limpas)
 def exibir_letras_usadas (usadas):
     print ("Letras usadas:", ", ".join(usadas))
 def receber_chute (usadas):
