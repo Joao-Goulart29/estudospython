@@ -28,15 +28,17 @@ def processar_chute (chute, usadas,palavra_secreta, progresso, tentativas):
         tentativas -=1
         print ("Você errou")
     return tentativas
+def exibir_estado_jogo (progresso, tentativas, usadas):
+    print ("Palavra:", " ".join(progresso))
+    print ("Tentativas restantes:", tentativas)
+    exibir_letras_usadas (usadas)
 print ("Jogo da forca em construcao")
 palavra_secreta = sortear_palavra() 
 progresso = ["_"]*len(palavra_secreta)
 usadas = []
 tentativas = 3 
 while tentativas >0 :
-    print (("".join)(progresso))
-    print ("Tentativas restantes" , tentativas)
-    exibir_letras_usadas (usadas)
+    exibir_estado_jogo (progresso, tentativas, usadas)
     chute = receber_chute (usadas)
     tentativas = processar_chute (chute, usadas, palavra_secreta, progresso, tentativas)
     if '_' not in progresso: 
