@@ -1,5 +1,11 @@
 import random 
 def sortear_palavra (): 
+    with open ("palavras.txt", "r") as F:
+        conteudo = F.readlines() 
+        palavras_limpas = [] 
+        for palavra in conteudo:
+            palavra = palavra.strip()
+            palavras_limpas.append (palavra)
     palavras = ["banana", "abacaxi", "laranja", "morango", "uva"]
     return random.choice(palavras)
 def exibir_letras_usadas (usadas):
