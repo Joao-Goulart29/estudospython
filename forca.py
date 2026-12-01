@@ -32,6 +32,10 @@ def exibir_estado_jogo (progresso, tentativas, usadas):
     print ("Palavra:", " ".join(progresso))
     print ("Tentativas restantes:", tentativas)
     exibir_letras_usadas (usadas)
+def verificar_vitoria (progresso):
+    if '_' not in progresso: 
+        return True
+    return False
 print ("Jogo da forca em construcao")
 palavra_secreta = sortear_palavra() 
 progresso = ["_"]*len(palavra_secreta)
@@ -41,9 +45,11 @@ while tentativas >0 :
     exibir_estado_jogo (progresso, tentativas, usadas)
     chute = receber_chute (usadas)
     tentativas = processar_chute (chute, usadas, palavra_secreta, progresso, tentativas)
-    if '_' not in progresso: 
+    if verificar_vitoria (progresso): 
+            exibir_estado_jogo (progresso, tentativas, usadas)
             print ("Você acertou a palavra secreta")
             print ("A palavra secreta é:", palavra_secreta)
             break
 else:
+    exibir_estado_jogo (progresso, tentativas, usadas)
     print ("fim de jogo")
