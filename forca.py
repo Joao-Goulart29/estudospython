@@ -13,7 +13,8 @@ def sortear_palavra ():
         print ("Arquivo de palavras não encontrado") 
         return None 
 def exibir_letras_usadas (usadas):
-    print ("Letras usadas:", ", ".join(usadas))
+    if usadas:
+        print ("Letras usadas:", ", ".join(usadas))
 def receber_chute (usadas):
     while True: 
         chute = input ("Digite uma letra:").lower()
@@ -27,7 +28,7 @@ def receber_chute (usadas):
             print ("Você já usou essa letra")
             continue
         return chute
-def processar_chute (chute, usadas,palavra_secreta, progresso, tentativas):
+def processar_chute_letra (chute, usadas, palavra_secreta, progresso, tentativas):
     usadas.append (chute)
     if chute in palavra_secreta:
         print ("Você acertou uma letra!")
@@ -36,9 +37,10 @@ def processar_chute (chute, usadas,palavra_secreta, progresso, tentativas):
                 progresso [i] = chute
     else: 
         tentativas -=1
-        print ("Você errou")
+        print ("Você errou uma letra!")
     return tentativas
-def exibir_estado_jogo (progresso, tentativas, usadas):
+def exibir_progresso (progresso, tentativas, usadas):
+    exibir_forca (tentativas)
     print ("Palavra:", " ".join(progresso))
     print ("Tentativas restantes:", tentativas)
     exibir_letras_usadas (usadas)
@@ -46,21 +48,47 @@ def verificar_vitoria (progresso):
     if '_' not in progresso: 
         return True
     return False
+def exibir_forca (tentativas):
+    if tentativas == 3:
+        print ("""
+    |
+""")
+    elif tentativas == 2:
+        print (r"""
+    |
+    O
+    """)  
+    elif tentativas == 1:
+        print (r"""
+        |
+        O
+       / \
+        |
+        """)  
+    elif tentativas == 0: 
+        print (r"""
+        |
+        O
+       / \
+        |
+       / \
+                """) 
 def jogar (palavra_secreta):
     progresso = ["_"]*len(palavra_secreta)
     usadas = []
     tentativas = 3 
     while tentativas >0 :
-        exibir_estado_jogo (progresso, tentativas, usadas)
+        exibir_progresso (progresso, tentativas, usadas)
         chute = receber_chute (usadas)
-        tentativas = processar_chute (chute, usadas, palavra_secreta, progresso, tentativas)
+        tentativas = processar_chute_letra (chute, usadas, palavra_secreta, progresso, tentativas)
         if verificar_vitoria (progresso): 
-                exibir_estado_jogo (progresso, tentativas, usadas)
+                exibir_progresso (progresso, tentativas, usadas)
                 print ("Você acertou a palavra secreta")
                 print ("A palavra secreta é:", palavra_secreta)
                 break
     else:
-        exibir_estado_jogo (progresso, tentativas, usadas)
+        exibir_progresso (progresso, tentativas, usadas)
+        print ("Você perdeu! A palavra secreta era:" , palavra_secreta) 
         print ("fim de jogo")
 def main (): 
     print ("Desafio do Jogo da Forca")
