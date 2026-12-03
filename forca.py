@@ -89,16 +89,24 @@ def jogar (palavra_secreta):
     else:
         exibir_progresso (progresso, tentativas, usadas)
         print ("Você perdeu! A palavra secreta era:" , palavra_secreta) 
-        print ("fim de jogo")
 def main (): 
     print ("Desafio do Jogo da Forca")
     print ("Boa sorte!")
     print ("Carregando palavras do jogo...")
-    palavra_secreta = sortear_palavra() 
-    if palavra_secreta is None:
-        print ("Não foi possível iniciar o jogo")
-        print ("Verifique se o nome do arquivo está correto")
-        return
-    jogar (palavra_secreta)
+    while True:
+        palavra_secreta = sortear_palavra()
+        if palavra_secreta is None:
+            print ("Não foi possível iniciar o jogo")
+            print ("Verifique se o nome do arquivo está correto")
+            return
+        jogar (palavra_secreta)
+        while True:
+            resposta = input ("Deseja jogar novamente ? (s/n)")
+            if resposta.lower() == "s":
+                break
+            elif resposta.lower() == "n":
+                return
+            else:
+                print ("Apenas 's' ou 'n' são aceitos") 
 if __name__ == "__main__":
     main()
